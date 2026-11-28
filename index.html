@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ichi Dial-in</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6b4226">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dial-in">
 <style>
 :root{--bg:#faf8f5;--card:#fff;--ink:#2b2420;--mut:#7a6f66;--line:#e6dfd6;--acc:#6b4226;--accfg:#fff;--ok:#0f6e56;--okbg:#e1f5ee;--cell:#f1ece5;--warn:#993c1d;--chg:#faeeda;--chgfg:#633806}
 @media(prefers-color-scheme:dark){:root{--bg:#171412;--card:#211d1a;--ink:#f1ece5;--mut:#a89d92;--line:#3a332d;--acc:#d9a77a;--accfg:#1b1511;--ok:#5dcaa5;--okbg:#0b2e25;--cell:#2a2420;--warn:#f0997b;--chg:#412402;--chgfg:#fac775}}
@@ -425,6 +431,7 @@ function renderAll(doPrefill){
 ['f_dose','f_out'].forEach(function(id){$(id).addEventListener('input',updRatio)});
 $('newbean').addEventListener('keydown',function(e){if(e.key==='Enter')addBean()});
 window.addEventListener('hashchange',function(){setView(location.hash==='#compare'?'compare':'dial')});
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js')}catch(e){}
 load();renderAll(true);setView(location.hash==='#compare'?'compare':'dial');
 </script>
 </body>
